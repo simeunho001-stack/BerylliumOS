@@ -185,6 +185,11 @@ class Tab(Gtk.Box):
             return False
         action = decision.get_navigation_action()
         uri = action.get_request().get_uri()
+        # WebKit reports an unnamed iframe as a navigation, just like the main
+        # page. An internal blank document makes no external request.
+        if (uri == "about:blank" and kind == Web.PolicyDecisionType.NAVIGATION_ACTION
+                and v is self.view and self.app.ready and not self.app.current.disabled):
+            return False
         reason = self.app.current.reason(uri)
         if reason or not self.app.ready:
             decision.ignore()

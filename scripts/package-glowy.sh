@@ -16,7 +16,7 @@ chmod 755 "$root/usr/bin/glowy-surfer"
 sed -e 's|/usr/local/lib/beryllium|/usr/share/glowy-surfer|g;s|/usr/local/bin/|/usr/bin/|g' overlay/usr/local/share/applications/glowy-surfer.desktop > "$root/usr/share/applications/glowy-surfer.desktop"
 cat > "$root/DEBIAN/control" <<'EOF'
 Package: glowy-surfer
-Version: 1.0~unstable1
+Version: 1.0~unstable1+glowy1
 Section: web
 Priority: optional
 Architecture: all
@@ -29,5 +29,5 @@ Description: Glowy Surfer WebKitGTK browser with optional BerylliumOS policies
 EOF
 chmod 755 "$root"
 chmod -R go-w "$root"
-dpkg-deb --root-owner-group --build "$root" dist/glowy-surfer_1.0~unstable1_all.deb
-(cd dist && sha256sum glowy-surfer_1.0~unstable1_all.deb >glowy-surfer_1.0~unstable1_all.deb.sha256)
+dpkg-deb --root-owner-group --build "$root" dist/glowy-surfer_1.0~unstable1+glowy1_all.deb
+(cd dist && sha256sum glowy-surfer_1.0~unstable1+glowy1_all.deb >glowy-surfer_1.0~unstable1+glowy1_all.deb.sha256)

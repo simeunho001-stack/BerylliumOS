@@ -1,19 +1,19 @@
-Date: Thu, 24 Dec 2026 10:21:51 +0000
+Date: Thu, 24 Dec 2026 14:48:42 +0000
 Label: BerylliumOS
 Origin: BerylliumOS
 MD5Sum:
- de9195169826e9e483608541644753b2              729 Packages
- 7aa255e5491222ee8eacf79cd4b30ee2              507 Packages.gz
- 26d7ebcc6a7b3a6ccfa420e7406360e7               77 Release
+ 5edcb11dbe318dc4eeb74e75e1c4cb6d              743 Packages
+ 4b48fdeae5c7e794b2bb29b4b358a8dc              513 Packages.gz
+ b225833fda095fbed79270c3f1141eaf               77 Release
 SHA1:
- 8a77cc2820ea0da69c1053ea457d7542c2e216be              729 Packages
- 52624fa2dfdedc1973d493ba24a4497af83231ff              507 Packages.gz
- 4590081d1b80e3067e617db92abf2337b0f3b80a               77 Release
+ 74b087c447792e2aa5666a536840395d888291bf              743 Packages
+ aac5a8f87fe514d6e81b277c85f25ad9ca8734e1              513 Packages.gz
+ 9de61658115024762536f21a23d9dee5e9b0073d               77 Release
 SHA256:
- fa440eb337d6c0f5cc7e59012744a536cddff9ee9c5221e927416f4fe391720c              729 Packages
- 13e09650712a2921e13a60eb6bde100a8d2a5fc248be4df25ecec2c20589ab8d              507 Packages.gz
- 359ad84a59cc420d9d663f04b38ee360e1acd45a5e6b2c26a66d850d774fa600               77 Release
+ 4f6ead17383cad9d39d4ea18629cf5fb7aac60f074ca1e463a744bfa28314dc2              743 Packages
+ 0735cdc046fec6b38e84715a8d594bdae03357f6173124dc123d97646c9c9855              513 Packages.gz
+ 250bc1ab04b8433238142220f21ed6ce2ecde5481ed79b2ca5182f3fc70478eb               77 Release
 SHA512:
- 024b90159c8cd21a570142ffd41e944571fe741807b2873f4b6f0c57c512935c26af445fa9a95acbdbe7d29f9be48db229ffd050921f4058d15ae48c46263635              729 Packages
- 8c50c38b2c004dbfb42e645033f420a12d337ada05891f4a51bac85d1f36abb6eb4ec378b033ad9307f81060c7a8eee8a112b56f21a601d3496a2819a4226a89              507 Packages.gz
- 8abc76ade8e210ea3befff6d26291b5fdab7bdb38f3f863c1c4babb92859937f5324d63911829ee366c5c50ba0c436aa65b305adc36a8b5d9a117a109c0bf5db               77 Release
+ 494284b3724b18f8f81e7174f3ef5b1deebfa6765b40407438c6dc62e4d40f03b798b784f11075e66ec5b760b0eb7cb9aef7b6e10464e8e77e18a5c1bec64f86              743 Packages
+ e0bd27ede85b2a18a930e048d026b407fea38e568e1de79620657150e686778127c7be06436309681ea8f86ab913c5c61d61485225f208adedfd930a82b9387f              513 Packages.gz
+ f348abaf0678d888f181204fee3abf9703c699f459185ef7cf1d023564c9f5f65812f01b92c006d963ab51c3e4dea589221393bc5e009c87316c5e4103abd301               77 Release

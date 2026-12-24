@@ -2,7 +2,7 @@
 
 학교 컴퓨터실, 공공기관, 기업의 공용 PC와 사무 환경을 위한 한국어 Debian 13 Trixie 기반 배포판입니다. 첫 공개판은 amd64와 XFCE 4.20 X11을 지원합니다. Orbit Wave 3.4, 초로미 서퍼, tmibo, Orbit 스테이션이 들어 있습니다.
 
-**불안정판입니다.** 업무용 PC를 교체하기 전에 별도 가상 머신에서 설치와 업데이트를 먼저 시험하세요. 저장소는 빌드 가능한 소스와 서명된 APT 패키지를 제공합니다. ISO 제작 절차는 [빌드 안내](BUILD.md)에 있습니다.
+**불안정판입니다.** 업무용 PC를 교체하기 전에 별도 가상 머신에서 설치와 업데이트를 먼저 시험하세요. [Glowy 1 수정판 다운로드](https://github.com/simeunho001-stack/BerylliumOS/releases/tag/v1.0-unstable-glowy1) · 저장소는 빌드 가능한 소스와 서명된 APT 패키지를 제공합니다. ISO 제작 절차는 [빌드 안내](BUILD.md)에 있습니다.
 
 ![라이브 데스크톱](docs/live.png)
 
@@ -10,8 +10,8 @@
 
 | 이미지 | 사용 방법 |
 |---|---|
-| BerylliumOS-1.0-unstable-install-amd64.iso | Debian 네트워크 설치. 계정과 디스크를 직접 지정하고 설치 이후에도 파일과 설정을 유지합니다. |
-| BerylliumOS-1.0-unstable-live-amd64.iso | 디스크 없이 시험할 수 있습니다. 사용자 이름과 초기 암호는 모두 `beryllium`입니다. 재부팅하면 변경이 사라집니다. |
+| BerylliumOS-1.0-unstable-glowy1-install-amd64.iso | Debian 네트워크 설치. 계정과 디스크를 직접 지정하고 설치 이후에도 파일과 설정을 유지합니다. |
+| BerylliumOS-1.0-unstable-glowy1-live-amd64.iso | 디스크 없이 시험할 수 있습니다. 사용자 이름과 초기 암호는 모두 `beryllium`입니다. 재부팅하면 변경이 사라집니다. |
 
 ![설치 선택 화면](docs/installation.png)
 

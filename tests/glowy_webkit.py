@@ -20,7 +20,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type","text/html")
         self.end_headers()
-        self.wfile.write(f'<title>TEST OK</title>Nice<img src="http://localhost:{self.server.server_port}/image">'.encode())
+        self.wfile.write(f'<title>TEST OK</title>Nice<iframe src="about:blank"></iframe><img src="http://localhost:{self.server.server_port}/image">'.encode())
         seen.append(self.path)
 seen=[]
 s=ThreadingHTTPServer(('127.0.0.1',0),Handler)
@@ -37,6 +37,7 @@ t.open(url)
 for i in range(30):
     wait(.25)
     if t.caption.get_text()=="TEST OK": break
+wait(.5)
 print('title',t.caption.get_text(),seen)
 assert t.caption.get_text()=='TEST OK' and '/image' not in seen
 t.open(url+'/redirect')
