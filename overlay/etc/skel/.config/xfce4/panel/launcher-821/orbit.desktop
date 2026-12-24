@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Name=검색
+Type=Application
+Icon=orbit-search-panel
+Exec=/usr/local/bin/beryllium-panel search
+Terminal=false

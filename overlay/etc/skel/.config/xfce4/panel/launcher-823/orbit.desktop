@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Name=사용자
+Type=Application
+Icon=orbit-user-panel
+Exec=/usr/local/bin/beryllium-panel user
+Terminal=false

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=gdfix 그래픽 드라이버 준비
+Comment=현재 커널에 맞는 헤더 설치
+Exec=/usr/bin/xfce4-terminal --disable-server --hold --title=gdfix -x /usr/local/bin/gdfix
+Icon=orbit-screen-app
+Categories=Settings;
+Terminal=false

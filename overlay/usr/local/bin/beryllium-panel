@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 -Es "$HOME/.local/share/orbit-wave/menu.py" "$@"

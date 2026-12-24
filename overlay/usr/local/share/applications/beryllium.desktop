@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=베릴륨OS 시작하기
+Comment=터미널, 웹 브라우저와 시스템 설정
+Keywords=beryllium;be;welcome;시작;설정;
+Exec=/usr/local/bin/beryllium
+Icon=/usr/local/share/beryllium/be.svg
+Categories=Utility;
+Terminal=false

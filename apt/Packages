@@ -1,0 +1,15 @@
+Package: beryllium-desktop
+Version: 1.0~unstable1
+Architecture: amd64
+Maintainer: BerylliumOS <simeunho001-stack@users.noreply.github.com>
+Depends: xfce4, xfce4-terminal, lightdm, lightdm-gtk-greeter, python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, openssl, curl, gpgv, librsvg2-common, libwnck-3-0, sudo, ca-certificates, fonts-noto-cjk
+Filename: ./beryllium-desktop_1.0~unstable1_amd64.deb
+Size: 3562120
+MD5sum: 042e7a569506fdf3cac37a7ed2e74b04
+SHA1: 9b493447b0b3c2845c3e1314ffeea56e05f8c354
+SHA256: b68fd1af1e08954456b9af81f6095dc309f2e1b60141d9a6832a3335bc3307ae
+Section: x11
+Priority: optional
+Description: BerylliumOS desktop and management tools for Debian 13
+ Orbit Wave, Glowy Surfer, tmibo and Orbit Station.
+

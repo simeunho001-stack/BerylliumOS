@@ -1,0 +1,18 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+#login_window, #power_window { color: #172c54; background: #f5f7ff; border-radius: 22px; border: 1px solid #fff; }
+#login_window { background: #f5f7ff url("heading.svg") center top no-repeat; }
+#login_window #content_frame { padding-top: 76px; min-width:396px; }
+#login_window frame, #login_window border, #power_window border { border: none; }
+#login_window button, #power_window button, #login_window entry {
+  padding: 8px 15px; border-radius: 13px; color:#203962; background: white;
+  border: 1px solid #d2dff6; box-shadow:none; text-shadow:none;
+}
+#login_window #prompt_entry { min-width: 218px; }
+#login_window entry:focus { border-color:#5485f2; box-shadow:0 0 0 2px #dee9ff; }
+#login_window #login_button, #power_window #power_ok_button {
+  min-width:92px; background:#285fe0; color:white; font-weight:bold; border-color:#285fe0;
+}
+#login_window #login_button:hover { background:#194cb9; }
+#panel_window, #panel_window menubar { background:#e9efff; color:#233763; }
+#panel_window menubar > menuitem { padding: 8px 14px; color:#233763; }
+#panel_window menubar > menuitem:hover { background:#cfddff; }

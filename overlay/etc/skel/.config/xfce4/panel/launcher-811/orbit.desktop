@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Name=시작 메뉴
+Type=Application
+Icon=orbit-start
+Exec=/usr/local/bin/beryllium-panel start
+Terminal=false

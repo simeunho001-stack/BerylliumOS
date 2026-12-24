@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=초로미 서퍼
+GenericName=웹 브라우저
+Comment=Glowy Surfer 웹 브라우저
+Keywords=glowy;surfer;초로미;서퍼;브라우저;web;
+Exec=/usr/local/bin/glowy-surfer %u
+Icon=/usr/local/lib/beryllium/glowy.svg
+Categories=Network;WebBrowser;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;
+Terminal=false

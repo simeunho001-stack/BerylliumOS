@@ -1,0 +1,22 @@
+#!/bin/sh
+# Runs only from Debian Installer after the user confirms disk layout and account.
+set -eu
+test -d /target/var/lib/dpkg
+cp /cdrom/beryllium/desktop.deb /target/tmp/beryllium-desktop.deb
+in-target dpkg -i /tmp/beryllium-desktop.deb
+in-target apt-get check
+in-target /bin/sh -ec '
+    user=$(getent passwd 1000 | cut -d: -f1)
+    test -n "$user"
+    home=$(getent passwd 1000 | cut -d: -f6)
+    test "$home" = "/home/$user"
+    group=$(id -g "$user")
+    cp -a /etc/skel/. "$home/"
+    chown -hR "1000:$group" "$home"
+    usermod -aG sudo "$user"
+    systemctl enable lightdm
+    systemctl set-default graphical.target
+    test -x /usr/local/bin/glowy-surfer
+    test -x /usr/local/bin/tmibo
+    test -r "$home/.local/share/orbit-wave/menu.py"
+'

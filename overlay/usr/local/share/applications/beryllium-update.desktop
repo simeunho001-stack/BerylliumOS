@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=베릴륨OS 업데이트
+Comment=패키지 업데이트 후 gdfix 실행 여부 선택
+Keywords=update;gdfix;커널;헤더;그래픽;
+Exec=/usr/bin/xfce4-terminal --disable-server --hold --title=베릴륨OS-업데이트 -x /usr/local/bin/beryllium-update
+Icon=orbit-download
+Categories=Settings;
+Terminal=false

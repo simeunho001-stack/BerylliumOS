@@ -1,0 +1,29 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Date: Thu, 24 Dec 2026 10:21:51 +0000
+Label: BerylliumOS
+Origin: BerylliumOS
+MD5Sum:
+ de9195169826e9e483608541644753b2              729 Packages
+ 7aa255e5491222ee8eacf79cd4b30ee2              507 Packages.gz
+ 26d7ebcc6a7b3a6ccfa420e7406360e7               77 Release
+SHA1:
+ 8a77cc2820ea0da69c1053ea457d7542c2e216be              729 Packages
+ 52624fa2dfdedc1973d493ba24a4497af83231ff              507 Packages.gz
+ 4590081d1b80e3067e617db92abf2337b0f3b80a               77 Release
+SHA256:
+ fa440eb337d6c0f5cc7e59012744a536cddff9ee9c5221e927416f4fe391720c              729 Packages
+ 13e09650712a2921e13a60eb6bde100a8d2a5fc248be4df25ecec2c20589ab8d              507 Packages.gz
+ 359ad84a59cc420d9d663f04b38ee360e1acd45a5e6b2c26a66d850d774fa600               77 Release
+SHA512:
+ 024b90159c8cd21a570142ffd41e944571fe741807b2873f4b6f0c57c512935c26af445fa9a95acbdbe7d29f9be48db229ffd050921f4058d15ae48c46263635              729 Packages
+ 8c50c38b2c004dbfb42e645033f420a12d337ada05891f4a51bac85d1f36abb6eb4ec378b033ad9307f81060c7a8eee8a112b56f21a601d3496a2819a4226a89              507 Packages.gz
+ 8abc76ade8e210ea3befff6d26291b5fdab7bdb38f3f863c1c4babb92859937f5324d63911829ee366c5c50ba0c436aa65b305adc36a8b5d9a117a109c0bf5db               77 Release
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQRf+lN9y/3uQGHDIXrUSrL30WfJtwUCayzyPwAKCRDUSrL30WfJ
+t97qAQDilrxb/q9tDHZ/Y+d4H4lZAd69lRnPHc1VsjSpNO2S9gD+PGhBboxnCLuc
+KCyjqBUysKnTzb7nTE6N9HQ3Pq/Bggc=
+=5ruv
+-----END PGP SIGNATURE-----

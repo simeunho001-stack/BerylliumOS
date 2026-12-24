@@ -1,0 +1,6 @@
+#!/bin/sh
+# Keep the standard XFCE command line for scripted session actions.
+if [ "$#" -gt 0 ]; then
+    exec /usr/bin/xfce4-session-logout "$@"
+fi
+exec /usr/bin/python3 -Es /usr/local/lib/beryllium/logout.py

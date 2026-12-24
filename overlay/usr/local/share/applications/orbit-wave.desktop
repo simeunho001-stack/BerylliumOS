@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Orbit Wave 3.4 복구
+Exec=/usr/bin/python3 /usr/local/share/beryllium/Orbit-Wave-3.4.pyz
+Icon=orbit-browser
+Categories=Settings;
+Terminal=false

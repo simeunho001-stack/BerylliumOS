@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=tmibo 설정
+Comment=터미널 모드와 사용자 명령 설정
+Keywords=터미널;권한;빌리기;terminal;tmibo;
+Exec=/usr/local/bin/beryllium --tmibo
+Icon=orbit-shell
+Categories=Settings;
+Terminal=false

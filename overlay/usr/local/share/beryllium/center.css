@@ -1,0 +1,27 @@
+window#be, #be .background { background: #f4f6ff; color:#1a2947; font: 14px "Noto Sans CJK KR", Sans; }
+#be label { color: inherit; }
+#be #intro { background: #c8dbff url("Orbit.png") center 57% / cover; padding: 22px 26px; border-radius: 18px; color:#10285a; }
+#be #title { font-weight: 800; font-size: 30px; }
+#be #pill { color:#214dba; background:rgba(255,255,255,.78); border-radius: 13px; padding: 4px 12px; font-size: 12px; font-weight:bold; }
+#be #headline { font-size: 21px; font-weight: bold; }
+#be #lead { font-size: 15px; font-weight: 700; }
+#be #sub { font-size: 13px; color:#50617e; }
+#be #status { font-size: 13px; color:#0f7055; font-weight: 600; }
+#be #note { color:#425578; font-size: 13px; }
+#be #surface, #be list, #be viewport { background: white; border-radius: 15px; }
+#be #surface { border: 1px solid #dbe3f7; padding: 14px 17px; }
+#be #line { background: #dae2f6; margin: 3px 0; }
+#be button { padding: 7px 13px; color: #1f3559; border-radius: 12px; border: 1px solid #d6e0f5; background: #fff; box-shadow:none; text-shadow:none; font-weight:600; }
+#be button:hover { background: #e6efff; color: #154bb8; border-color: #a9c3fd; }
+#be button:disabled { opacity:.52; }
+#be button#primary { background:#2860db; border-color:#2860db; color:white; }
+#be button#primary:hover { background:#164abf; }
+#be button#app { padding: 14px 8px; border-radius: 16px; }
+#be button#flat { background: transparent; padding: 5px 8px; border-color:transparent; color:#2457bd; }
+#be button#flat:hover { background:#dee9ff; }
+#be entry { background:white; color:#172d53; border-radius: 10px; border: 1px solid #cdd9f1; padding: 6px 10px; }
+#be entry:focus { border-color:#2860db; }
+#be button:focus { outline: 2px solid #8cb5ff; outline-offset:-2px; }
+#be switch:checked { background: #2860db; }
+#be button#selected { background:#e4eeff; color:#1c50bb; border:1px solid #5484f4; border-radius:16px; padding:14px 8px; }
+#be button#danger { background:#c93850; color:white; border-color:#c93850; }

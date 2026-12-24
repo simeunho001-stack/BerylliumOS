@@ -1,0 +1,25 @@
+#!/bin/bash
+# Adapted from the supplied graphics-driver preparation script.
+set -eu
+case "${1:-}" in
+  -h|--help) echo 'gdfix  ·  APT 목록 갱신 후 현재 커널의 헤더를 설치합니다. 그래픽 드라이버 자체는 설치하지 않습니다.'; exit 0 ;;
+  --preview) preview=1 ;;
+  "") preview=0 ;;
+  *) echo '사용법  gdfix [--preview | --help]' >&2; exit 2 ;;
+esac
+if (( $# > 1 )); then exit 2; fi
+pkg="linux-headers-$(/usr/bin/uname -r)"
+echo "그래픽 드라이버 빌드 준비  ·  $pkg"
+if (( preview )); then
+    printf 'sudo apt-get update --error-on=any\nsudo apt-get install --no-remove %s\n' "$pkg"
+    exit 0
+fi
+/usr/bin/sudo /usr/bin/apt-get update --error-on=any || {
+    echo '패키지 목록 갱신에 실패해 설치를 중단했습니다. 인터넷 연결과 저장소를 확인하세요.' >&2
+    exit 1
+}
+/usr/bin/sudo /usr/bin/apt-get install --no-remove "$pkg" || {
+    echo "설치가 취소되었거나 실패했습니다. 저장소에 $pkg 패키지가 있는지 확인하세요." >&2
+    exit 1
+}
+echo "커널 헤더 준비 완료  ·  $pkg"

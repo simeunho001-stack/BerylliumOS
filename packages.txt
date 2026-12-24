@@ -1,0 +1,20 @@
+linux-image-amd64 initramfs-tools live-boot live-boot-initramfs-tools
+systemd-sysv systemd-timesyncd dbus-user-session dbus-x11 libpam-systemd
+locales tzdata kbd keyboard-configuration console-setup ca-certificates
+sudo bash-completion less nano curl procps psmisc usbutils pciutils
+iproute2 iputils-ping wireless-regdb network-manager network-manager-gnome
+wpasupplicant rfkill mate-polkit polkitd pkexec
+lightdm lightdm-gtk-greeter accountsservice
+xserver-xorg xserver-xorg-video-all xserver-xorg-input-libinput x11-xserver-utils
+x11-utils xauth xinit xdg-utils xdg-user-dirs xdg-user-dirs-gtk
+xfce4 xfce4-terminal xfce4-notifyd xfce4-power-manager xfce4-pulseaudio-plugin
+xfce4-screenshooter xfce4-taskmanager thunar-volman thunar-archive-plugin
+file-roller unzip zip mousepad ristretto gvfs gvfs-backends udisks2
+pipewire-audio pavucontrol alsa-utils libgl1-mesa-dri mesa-vulkan-drivers
+gir1.2-webkit2-4.1 gstreamer1.0-plugins-good qt6-gtk-platformtheme qt6-translations-l10n
+fonts-noto-cjk fonts-noto-color-emoji fonts-dejavu-core fonts-dejavu-mono
+fcitx5 fcitx5-hangul fcitx5-frontend-gtk3 fcitx5-frontend-qt6
+openssl hostname python3 python3-gi gir1.2-gtk-3.0 librsvg2-common libwnck-3-0
+adwaita-icon-theme hicolor-icon-theme libnotify-bin
+busybox zstd firmware-linux-free dosfstools eject xfce4-screensaver
+at-spi2-core qt6-svg-plugins

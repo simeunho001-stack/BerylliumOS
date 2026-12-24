@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=초로미 서퍼
+Type=X-XFCE-Helper
+Icon=/usr/local/lib/beryllium/glowy.svg
+StartupNotify=true
+X-XFCE-Binaries=glowy-surfer;
+X-XFCE-Category=WebBrowser
+X-XFCE-Commands=%B;
+X-XFCE-CommandsWithParameter=%B "%s";

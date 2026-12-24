@@ -1,0 +1,5 @@
+[Default Applications]
+x-scheme-handler/http=glowy-surfer.desktop
+x-scheme-handler/https=glowy-surfer.desktop
+inode/directory=thunar.desktop
+text/plain=org.xfce.mousepad.desktop
