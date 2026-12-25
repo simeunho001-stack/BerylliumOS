@@ -4,7 +4,7 @@ umask 022
 cd "$(dirname "$0")/.."
 mkdir -p .build apt
 root=$(mktemp -d "$PWD/.build/desktop.XXXXXX")
-version=${VERSION:-1.0~unstable1+glowy1}
+version=${VERSION:-1.0~unstable1+glowy2}
 dpkg --validate-version "$version"
 python3 scripts/compose.py "$root" --desktop
 mkdir -p "$root/DEBIAN" "$root/usr/share/beryllium"
@@ -16,7 +16,7 @@ Architecture: amd64
 Section: x11
 Priority: optional
 Maintainer: BerylliumOS <simeunho001-stack@users.noreply.github.com>
-Depends: xfce4, xfce4-terminal, lightdm, lightdm-gtk-greeter, python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, openssl, curl, gpgv, librsvg2-common, libwnck-3-0, sudo, ca-certificates, fonts-noto-cjk
+Depends: xfce4, xfce4-terminal, lightdm, lightdm-gtk-greeter, python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-libav, openssl, curl, gpgv, librsvg2-common, libwnck-3-0, sudo, ca-certificates, fonts-noto-cjk
 Description: BerylliumOS desktop and management tools for Debian 13
  Orbit Wave, Glowy Surfer, tmibo and Orbit Station.
 EOF

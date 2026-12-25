@@ -2,7 +2,7 @@
 # Inspect the actual ISO without mounts.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-image="$PWD/dist/BerylliumOS-1.0-unstable-glowy1-live-amd64.iso"
+image="$PWD/dist/BerylliumOS-1.0-unstable-glowy2-live-amd64.iso"
 work=$(mktemp -d "$PWD/.build/inspect.XXXXXX")
 (cd dist && sha256sum -c "$(basename "$image").sha256")
 xorriso -indev "$image" -report_el_torito plain 2>&1 | tee "$work/boot.txt"

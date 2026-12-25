@@ -1,15 +1,31 @@
 Package: beryllium-desktop
-Version: 1.0~unstable1+glowy1
+Version: 1.0~unstable1+glowy2
 Architecture: amd64
 Maintainer: BerylliumOS <simeunho001-stack@users.noreply.github.com>
-Depends: xfce4, xfce4-terminal, lightdm, lightdm-gtk-greeter, python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, openssl, curl, gpgv, librsvg2-common, libwnck-3-0, sudo, ca-certificates, fonts-noto-cjk
-Filename: ./beryllium-desktop_1.0~unstable1+glowy1_amd64.deb
-Size: 3562252
-MD5sum: d7ebd32a11db1f742800ca5df0b314f3
-SHA1: b464aa8d63d7d8a0659f9a33605be85449e8d6d5
-SHA256: 4d5de3535ed7ca9387191a791f6807db48a5ef38594011cbeacac008f928eaa7
+Depends: xfce4, xfce4-terminal, lightdm, lightdm-gtk-greeter, python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-libav, openssl, curl, gpgv, librsvg2-common, libwnck-3-0, sudo, ca-certificates, fonts-noto-cjk
+Filename: ./beryllium-desktop_1.0~unstable1+glowy2_amd64.deb
+Size: 3562288
+MD5sum: bcf23b563845f8062ae731ff5e497f61
+SHA1: 209d6781d9ae0955a6a7e58cde9f2200a68667a1
+SHA256: 50dd4e650ad6a7206dcf266106ea8698e2fa18549188b1c913c10498b3c0422c
 Section: x11
 Priority: optional
 Description: BerylliumOS desktop and management tools for Debian 13
  Orbit Wave, Glowy Surfer, tmibo and Orbit Station.
+
+Package: firefox
+Version: 153~beryllium1
+Architecture: all
+Maintainer: BerylliumOS <simeunho001-stack@users.noreply.github.com>
+Depends: firefox-esr, firefox-esr-l10n-ko
+Filename: ./firefox_153~beryllium1_all.deb
+Size: 1600
+MD5sum: 58a36d9b792cf907e90872e71b939284
+SHA1: c75b10bdbe24a175ee11fdf5b3c71bb1de4c62ee
+SHA256: fc0f73e3ff77d5fb3142c76cb4c4a7dac8c9ac9acedd05585ee61b7ce8db2e92
+Section: metapackages
+Priority: optional
+Description: Optional Firefox ESR with Korean localization for BerylliumOS
+ This metapackage selects the Debian Firefox ESR packages. It contains
+ no Mozilla binaries and does not change the BerylliumOS default browser.
 

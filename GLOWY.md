@@ -7,7 +7,7 @@
 독립 패키지는 브라우저만 설치합니다. 베릴륨OS에는 이미 포함되어 있습니다. Debian 13 데스크톱에서 받은 파일이 있는 폴더를 열고 다음 명령을 실행하세요.
 
 ```sh
-sudo apt install ./glowy-surfer_1.0~unstable1+glowy1_all.deb
+sudo apt install ./glowy-surfer_1.0~unstable1+glowy2_all.deb
 glowy-surfer
 ```
 

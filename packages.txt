@@ -11,7 +11,7 @@ xfce4 xfce4-terminal xfce4-notifyd xfce4-power-manager xfce4-pulseaudio-plugin
 xfce4-screenshooter xfce4-taskmanager thunar-volman thunar-archive-plugin
 file-roller unzip zip mousepad ristretto gvfs gvfs-backends udisks2
 pipewire-audio pavucontrol alsa-utils libgl1-mesa-dri mesa-vulkan-drivers
-gir1.2-webkit2-4.1 gstreamer1.0-plugins-good qt6-gtk-platformtheme qt6-translations-l10n
+gir1.2-webkit2-4.1 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav qt6-gtk-platformtheme qt6-translations-l10n
 fonts-noto-cjk fonts-noto-color-emoji fonts-dejavu-core fonts-dejavu-mono
 fcitx5 fcitx5-hangul fcitx5-frontend-gtk3 fcitx5-frontend-qt6
 openssl hostname python3 python3-gi gir1.2-gtk-3.0 librsvg2-common libwnck-3-0

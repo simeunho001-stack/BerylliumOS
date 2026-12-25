@@ -53,3 +53,7 @@ bash scripts/package-glowy.sh
 초로미 단독 패키지에는 브라우저 코드와 MIT 고지문을 포함합니다. GTK 테스트용 데스크톱에서 PYTHONPATH를 overlay/usr/local/lib/beryllium으로 지정하고 tests/glowy_webkit.py와 tests/glowy_station.py를 실행할 수 있습니다.
 
 1.0 시험 범위는 QEMU에서 라이브 로그인, 설치판 BIOS·UEFI 부팅 메뉴, 사무용 설치 목록 전달, 양쪽 패키지 구성의 의존성 계산, 격리한 Debian 13 루트에서 설치 마무리와 dpkg 검사입니다. 실제 PC의 디스크 설치부터 재부팅까지 전체 경로, 여러 PC의 내부망 통신, 기관 규모 배포는 검증하지 않았습니다.
+
+## 선택 설치용 Firefox 패키지
+
+`scripts/firefox-option.sh`는 실행 파일 없이 Debian Firefox ESR 및 한국어 패키지를 의존성으로 지정하는 `firefox` 메타패키지를 만듭니다. 배포 시 데스크톱 패키지와 함께 `scripts/sign-apt.sh`를 실행합니다. 새 데스크톱 빌드 자체에는 Firefox를 포함하지 않습니다.

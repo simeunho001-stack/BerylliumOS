@@ -11,3 +11,10 @@ apt-get "${opts[@]}" update --error-on=any
 apt-cache "${opts[@]}" policy beryllium-desktop
 (cd "$d"; apt-get "${opts[@]}" download beryllium-desktop)
 cmp "$d"/beryllium-desktop*.deb apt/"$(basename "$d"/beryllium-desktop*.deb)"
+(cd "$d"; apt-get "${opts[@]}" download firefox)
+cmp "$d"/firefox_*.deb apt/"$(basename "$d"/firefox_*.deb)"
+test "$(dpkg-deb -f "$d"/firefox_*.deb Depends)" = "firefox-esr, firefox-esr-l10n-ko"
+if dpkg-deb -f "$d"/beryllium-desktop*.deb Depends Recommends | grep -q firefox; then
+    echo "Firefox must remain optional" >&2
+    exit 1
+fi

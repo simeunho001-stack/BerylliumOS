@@ -16,18 +16,18 @@ chmod 755 "$root/usr/bin/glowy-surfer"
 sed -e 's|/usr/local/lib/beryllium|/usr/share/glowy-surfer|g;s|/usr/local/bin/|/usr/bin/|g' overlay/usr/local/share/applications/glowy-surfer.desktop > "$root/usr/share/applications/glowy-surfer.desktop"
 cat > "$root/DEBIAN/control" <<'EOF'
 Package: glowy-surfer
-Version: 1.0~unstable1+glowy1
+Version: 1.0~unstable1+glowy2
 Section: web
 Priority: optional
 Architecture: all
 Maintainer: Glowy Surfer contributors <simeunho001-stack@users.noreply.github.com>
-Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, librsvg2-common, ca-certificates, bubblewrap, xdg-dbus-proxy
-Recommends: gstreamer1.0-plugins-good, fonts-noto-cjk
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-libav, librsvg2-common, ca-certificates, bubblewrap, xdg-dbus-proxy
+Recommends: fonts-noto-cjk
 Description: Glowy Surfer WebKitGTK browser with optional BerylliumOS policies
  A Korean-language browser with private sessions and optional tmibo and
  Orbit Station integration. The standalone package requires a desktop session.
 EOF
 chmod 755 "$root"
 chmod -R go-w "$root"
-dpkg-deb --root-owner-group --build "$root" dist/glowy-surfer_1.0~unstable1+glowy1_all.deb
-(cd dist && sha256sum glowy-surfer_1.0~unstable1+glowy1_all.deb >glowy-surfer_1.0~unstable1+glowy1_all.deb.sha256)
+dpkg-deb --root-owner-group --build "$root" dist/glowy-surfer_1.0~unstable1+glowy2_all.deb
+(cd dist && sha256sum glowy-surfer_1.0~unstable1+glowy2_all.deb >glowy-surfer_1.0~unstable1+glowy2_all.deb.sha256)
