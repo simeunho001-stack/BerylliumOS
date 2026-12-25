@@ -73,6 +73,9 @@ if "--desktop" in sys.argv:
         path.chmod(mode)
     sys.exit(0)
 
+# Live sessions have no installed desktop package to register the signed archive.
+overlay("etc/apt/sources.list.d/beryllium.list", (base/"overlay/usr/share/beryllium-archive.list").read_bytes())
+
 with tarfile.open(fileobj=sys.stdin.buffer, mode="r|", bufsize=1024**2) as src, \
      tarfile.open(fileobj=sys.stdout.buffer, mode="w|", bufsize=1024**2) as dest:
     for f in src:
