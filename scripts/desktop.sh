@@ -4,7 +4,7 @@ umask 022
 cd "$(dirname "$0")/.."
 mkdir -p .build apt
 root=$(mktemp -d "$PWD/.build/desktop.XXXXXX")
-version=${VERSION:-1.0~unstable1+glowy3}
+version=${VERSION:-1.0~unstable1+glowy4}
 dpkg --validate-version "$version"
 python3 scripts/compose.py "$root" --desktop
 mkdir -p "$root/DEBIAN" "$root/usr/share/beryllium"

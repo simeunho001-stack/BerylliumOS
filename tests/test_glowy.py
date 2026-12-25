@@ -26,6 +26,21 @@ class GlowyTest(unittest.TestCase):
         self.assertFalse(initial.can_download("file:///tmp/test"))
         self.assertFalse(initial.can_download("javascript:void(0)"))
 
+    def test_project_export(self):
+        page="https://editor.example.org/edit"
+        blob="blob:https://editor.example.org/project"
+        ordinary=g.build({"mode":"open"})
+        self.assertTrue(ordinary.reason(blob))  # never an address-bar URL
+        self.assertTrue(ordinary.can_download(blob,page))
+        for other in (None,"https://example.org","https://editor.example.org:8443",
+                      "http://editor.example.org","file:///tmp/project"):
+            self.assertFalse(ordinary.can_download(blob,other))
+        for invalid in ("blob:null/project","blob:file:///tmp/test","blob:https://editor.example.org/"):
+            self.assertFalse(ordinary.can_download(invalid,page))
+        for cfg in ({"mode":"open","glowy":{"block_downloads":True}},
+                    {"mode":"kids"},{"mode":"teen"}):
+            self.assertFalse(g.build(cfg).can_download(blob,page))
+
     def test_download_restrictions(self):
         url="https://example.org/report.pdf"
         for mode in ("kids","teen","kids14","teen19"):

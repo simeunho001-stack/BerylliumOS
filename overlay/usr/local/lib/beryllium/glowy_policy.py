@@ -67,7 +67,13 @@ class Policy:
     groups: tuple
     block_downloads: bool = True
 
-    def can_download(self,uri):
+    def can_download(self,uri,page=None):
+        if uri and uri.startswith("blob:"):
+            if self.block_downloads or not page or self.reason(page) or self.reason(uri[5:]):
+                return False
+            source,blob = urlsplit(page),urlsplit(uri[5:])
+            return ((source.scheme,source.netloc)==(blob.scheme,blob.netloc)
+                    and bool(blob.path.strip("/")))
         return not self.block_downloads and not self.reason(uri)
 
     def reason(self, uri):

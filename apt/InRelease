@@ -1,29 +1,29 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Fri, 25 Dec 2026 00:15:11 +0000
+Date: Fri, 25 Dec 2026 00:41:20 +0000
 Label: BerylliumOS
 Origin: BerylliumOS
 MD5Sum:
- 66f66e3eba3d397065b23c62bdd5ce24             1463 Packages
- 7b30721ab5c49451e140676dc65e99d9              809 Packages.gz
- 564c358a7f36dbd85afeab1289f51cee               77 Release
+ e9cd3d572c9f719247d3c7b1c52ea06e             1463 Packages
+ d0ea84ce6a04c945535b7e16eefe58e6              809 Packages.gz
+ 536097ced4cb1db590fb201b3a216be9               77 Release
 SHA1:
- 8d5935c5e5dd510f9274a0b92045c005c6278f9b             1463 Packages
- 23f4493b86b25a747d304424a83c3faacf180d82              809 Packages.gz
- beed083d85f34aacf997b8d077abd841a419937f               77 Release
+ 0154fa8ecbba973e9dec2068e3df5320ae863293             1463 Packages
+ c9120d9f5d09b14bbbe328ea449bb13fff2d6020              809 Packages.gz
+ 844832e6f711ca342293ffbd9f447a8bcccc399a               77 Release
 SHA256:
- 94ff5e58a500dbbac2cad1fc55c8b10faf8dd0467033b56759d3632a89708dd4             1463 Packages
- c44fae89bcdaea21b982c6fb63242c49503ea4d86ab37bbee167b3e9a32e8ec9              809 Packages.gz
- cd8b9db6797bdfe4b99dbd11a605f638764ff6c554f7081af63ee30a1973abb9               77 Release
+ 6149ae323848cf5818e7d86813b03a54626f0f4e97fbc9ed84d511b7358689a6             1463 Packages
+ 603db797e7c37aeed594e644abe083e0f99fbd548d2a73617729ebb8b18afc63              809 Packages.gz
+ 1faf2b9a1d55811ba5bd878c3383bd36d723b0ef39c2c775017e7eb177a912ef               77 Release
 SHA512:
- 4ab93278c53b128112003481f51149badd03d3b5d5aad6b4d7e1a1726b6b036a4616aaf3467bae4c205f3d0b79d701bd151c5cfe6c0753d89bfaabd913c29f80             1463 Packages
- 1a02da7922b5f00cc5c9521f850d04bb15c5b6427d8a9fa8d39df27f1009ac344db2065f01bb7b569fdea4a03d05e40520be741bfd2f890f66cc7c46f0ac2f3f              809 Packages.gz
- d926a47a83c3a13214f86153b9cafcac3f1aaf4f29761ca8ca5a6d87713d6dbeffd2b24efef6dedcac12210aff766e333abc4d63dafd36cfe315e319548bddfc               77 Release
+ 4d4f646828d9950da0ecc18f7e1648bfb92372489926f9d8881202e4e25d39ea87dc7cb8e78adf562145ba40a86faefe0489c83214a7bfa51469035d4f9a094d             1463 Packages
+ 3baaa41c5be1cd7bec08ed87fd8a1a1cd2429a16e5d784f76dc8758250d8cd70d56d59cd10ea266b650260bd47484b81ca07520e534aaca06c91b110dd21dd97              809 Packages.gz
+ bed6c544840242f015fb568575c14e2ce4446706e3b84a5cab472e805a115e31f655ce2136a286b5eebeb41e8dad91305ea37b476dfea4ee6aa1ec4e424f6a99               77 Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRf+lN9y/3uQGHDIXrUSrL30WfJtwUCay21jwAKCRDUSrL30WfJ
-tzFxAQCAAF0M9RCq6+wPAPBE/HmVvfnHHTkCT3fHL7YX4qQ76gEAxLPJ/p9poQgN
-IionAF9gTJ9oEPBZZHzowViB7ed31Q0=
-=tRbT
+iHUEARYKAB0WIQRf+lN9y/3uQGHDIXrUSrL30WfJtwUCay27sAAKCRDUSrL30WfJ
+twZBAQDVqBp3IBzjwe/FI/+cfORS6G+pRZirE9VKllVRAF1SiwD/T4bUkITHtmHZ
+rWFQPjDe1QxqIRUzZ3bhOaCq8/9GcQE=
+=yX5A
 -----END PGP SIGNATURE-----

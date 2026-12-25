@@ -191,6 +191,14 @@ class Tab(Gtk.Box):
             return False
         action = decision.get_navigation_action()
         uri = action.get_request().get_uri()
+        # Save a page-generated file without navigating away from the editor.
+        if uri and uri.startswith("blob:"):
+            if (self.app.ready and v is self.view
+                    and self.app.current.can_download(uri,v.get_uri())):
+                decision.download()
+            else:
+                decision.ignore()
+            return True
         # WebKit reports an unnamed iframe as a navigation, just like the main
         # page. An internal blank document makes no external request.
         if (uri == "about:blank" and kind == Web.PolicyDecisionType.NAVIGATION_ACTION
@@ -339,9 +347,13 @@ class Surfer(Gtk.Window):
             download.cancel()
         self.transfers.clear()
 
+    def allowed_transfer(self,download,uri):
+        view = download.get_web_view()
+        return self.current.can_download(uri,view.get_uri() if view else None)
+
     def download_started(self,context,download):
         if (not self.ready or context is not self.context or self.chooser
-                or not self.current.can_download(download.get_request().get_uri())):
+                or not self.allowed_transfer(download,download.get_request().get_uri())):
             download.cancel()
             return
         self.transfers.add(download)
@@ -371,7 +383,7 @@ class Surfer(Gtk.Window):
 
     def destination_dialog(self,download,name):
         response = download.get_response()
-        if not response or self.chooser or not self.current.can_download(response.get_uri()):
+        if not response or self.chooser or not self.allowed_transfer(download,response.get_uri()):
             download.cancel()
             return True
         filename = self.choose_file(name)
@@ -381,7 +393,7 @@ class Surfer(Gtk.Window):
             download.cancel()
             return True
         target = Path(filename)
-        if target.exists() or target.is_symlink() or not self.current.can_download(response.get_uri()):
+        if target.exists() or target.is_symlink() or not self.allowed_transfer(download,response.get_uri()):
             download.cancel()
             return True
         download.set_allow_overwrite(False)

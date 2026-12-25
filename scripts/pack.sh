@@ -8,7 +8,7 @@ work=$(mktemp -d "$PWD/.build/iso.XXXXXX")
 echo "$work" > .build/current-iso
 iso=$work/tree
 mkdir -p "$iso"/{isolinux,live,boot/grub,EFI/BOOT,.disk}
-img=BerylliumOS-1.0-unstable-glowy3-live-amd64.iso
+img=BerylliumOS-1.0-unstable-glowy4-live-amd64.iso
 cp assets/isolinux.cfg /usr/lib/ISOLINUX/isolinux.bin /usr/lib/syslinux/modules/bios/{ldlinux.c32,menu.c32,libcom32.c32,libutil.c32} "$iso/isolinux/"
 cp assets/grub.cfg "$iso/boot/grub/"
 grub-mkstandalone -O x86_64-efi --fonts="" --locales="" --themes="" \

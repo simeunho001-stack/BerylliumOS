@@ -70,11 +70,32 @@ for endpoint in ("attachment","binary"):
     assert dest.read_bytes()==b"Glowy download test"
     assert not a.transfers
     print(endpoint, "OK")
+def export_work(tab):
+    tab.open(url)
+    wait(1)
+    tab.view.evaluate_javascript("""
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob(['Sample content'],{type:'application/octet-stream'}));
+        link.download = '테스트 파일.bin';
+        document.body.appendChild(link);
+        link.click();
+    """,-1,None,None,None,None,None)
+    wait(1)
+dest=g.policy.ROOT/'sample.bin'
+names=[]
+a.choose_file=lambda name:names.append(name) or str(dest)
+export_work(t)
+print(names,t.address.get_text())
+assert dest.read_bytes()==b'Sample content' and names==['테스트 파일.bin']
+assert t.view and t.caption.get_text()=='TEST OK'
 choices=[]
 a.choose_file=lambda name:choices.append(name)
 (g.policy.ROOT/'settings.json').write_text(json.dumps({"mode":"open","glowy":{"block_downloads":True}}))
 a.check()
-a.book.get_nth_page(0).open(url+"/attachment")
+blocked=a.book.get_nth_page(0)
+export_work(blocked)
+assert blocked.view and blocked.caption.get_text()=='TEST OK'
+blocked.open(url+"/attachment")
 wait(1)
 assert not choices and not a.transfers
 a.destroy()
