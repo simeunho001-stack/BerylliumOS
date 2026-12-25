@@ -30,7 +30,7 @@ midjourney.com suno.com runwayml.com pi.ai kimi.com doubao.com genspark.ai
 chat.z.ai zeta-ai.io huggingchat.com labs.google""".split()
 YOUTUBE = """youtube.com youtube.co.kr youtu.be youtube-nocookie.com googlevideo.com
 ytimg.com youtube.googleapis.com youtubei.googleapis.com youtubeeducation.com""".split()
-DEFAULTS = {"kids_youtube":False, "kids_ai":False, "teen_block_ai":False}
+DEFAULTS = {"kids_youtube":False, "kids_ai":False, "teen_block_ai":False, "block_downloads":False}
 MODES = {"open","guided","kids","teen","kids13","kids14","kids16","teen18","teen19"}
 ROOT = Path(os.getenv("XDG_CONFIG_HOME") or Path.home()/".config")/"tmibo"
 
@@ -65,6 +65,10 @@ class Policy:
     mode: str
     disabled: bool
     groups: tuple
+    block_downloads: bool = True
+
+    def can_download(self,uri):
+        return not self.block_downloads and not self.reason(uri)
 
     def reason(self, uri):
         if self.disabled:
@@ -105,7 +109,9 @@ def build(cfg,station=None):
             groups.append(("AI",tuple(AI)))
     if mode.startswith("teen") and prefs["teen_block_ai"]:
         groups.append(("AI",tuple(AI)))
-    return Policy(mode,remote["disabled"],tuple(groups))
+    block_downloads = (prefs["block_downloads"] or mode not in ("open", "guided")
+                       or remote["disabled"] or bool(remote["domains"]))
+    return Policy(mode,remote["disabled"],tuple(groups),block_downloads)
 
 
 def load(root=None):
@@ -126,4 +132,11 @@ def load(root=None):
             active = station_policy(**data["policy"])
             disabled |= active["disabled"]
             blocked.update(active["domains"])
+    try:
+        lease = json.loads((root/"station.json").read_text())
+    except FileNotFoundError:
+        lease = None
+    if lease and 0 < lease["until"]-time.monotonic() <= 12:
+        if lease.get("guided") or lease.get("limited"):
+            cfg = {**cfg, "glowy":{**preferences(cfg),"block_downloads":True}}
     return build(cfg,station_policy(disabled,sorted(blocked)))

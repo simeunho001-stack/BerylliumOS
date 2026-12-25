@@ -228,7 +228,7 @@ def main(args):
         return guided()
     d = read_config()
     if args[:1] == ["--glowy"]:
-        if len(args)!=4 or not set(args[1:]) <= {"0","1"}:
+        if len(args) not in (4,5) or not set(args[1:]) <= {"0","1"}:
             raise ValueError("초로미 설정을 확인하세요.")
         if effective_mode(d)!="open":
             raise ValueError("초로미 설정은 일반 모드에서만 변경할 수 있습니다.")
@@ -236,7 +236,8 @@ def main(args):
         d = read_config()
         if effective_mode(d)!="open":
             raise ValueError("인증 도중 모드가 바뀌었습니다.")
-        d["glowy"] = dict(zip(("kids_youtube","kids_ai","teen_block_ai"),[x=="1" for x in args[1:]]))
+        keys = ("kids_youtube","kids_ai","teen_block_ai","block_downloads")
+        d.setdefault("glowy",{}).update({k:v=="1" for k,v in zip(keys,args[1:])})
         write_config(d)
         return 0
     commands = d["commands"]

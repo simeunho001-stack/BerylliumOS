@@ -241,7 +241,10 @@ class Center(Gtk.Window):
         prefs = glowy_policy.preferences(self.cfg or {})
         toggles = []
         for key,title in [("kids_youtube","YouTube 허용"),("kids_ai","AI 사이트 허용"),
-                          ("teen_block_ai","AI 사이트 제한")]:
+                          ("teen_block_ai","AI 사이트 제한"),("block_downloads","파일 다운로드 제한")]:
+            if key=="block_downloads":
+                add(card,Gtk.Separator())
+                label(card,"non-tmibo · tmibo","lead")
             if key=="teen_block_ai":
                 add(card,Gtk.Separator())
                 label(card,"tmibo-teen   ·   13~19 · 선택 적용","lead")

@@ -2,7 +2,7 @@
 
 학교 컴퓨터실, 공공기관, 기업의 공용 PC와 사무 환경을 위한 한국어 Debian 13 Trixie 기반 배포판입니다. 첫 공개판은 amd64와 XFCE 4.20 X11을 지원합니다. Orbit Wave 3.4, 초로미 서퍼, tmibo, Orbit 스테이션이 들어 있습니다.
 
-**불안정판입니다.** 업무용 PC를 교체하기 전에 별도 가상 머신에서 설치와 업데이트를 먼저 시험하세요. [Glowy 1 수정판 다운로드](https://github.com/simeunho001-stack/BerylliumOS/releases/tag/v1.0-unstable-glowy1) · 저장소는 빌드 가능한 소스와 서명된 APT 패키지를 제공합니다. ISO 제작 절차는 [빌드 안내](BUILD.md)에 있습니다.
+**불안정판입니다.** 업무용 PC를 교체하기 전에 별도 가상 머신에서 설치와 업데이트를 먼저 시험하세요. [Glowy 3 수정판 다운로드](https://github.com/simeunho001-stack/BerylliumOS/releases/tag/v1.0-unstable-glowy3) · 저장소는 빌드 가능한 소스와 서명된 APT 패키지를 제공합니다. ISO 제작 절차는 [빌드 안내](BUILD.md)에 있습니다.
 
 ![라이브 데스크톱](docs/live.png)
 
@@ -10,8 +10,8 @@
 
 | 이미지 | 사용 방법 |
 |---|---|
-| BerylliumOS-1.0-unstable-glowy1-install-amd64.iso | Debian 네트워크 설치. 계정과 디스크를 직접 지정하고 설치 이후에도 파일과 설정을 유지합니다. |
-| BerylliumOS-1.0-unstable-glowy1-live-amd64.iso | 디스크 없이 시험할 수 있습니다. 사용자 이름과 초기 암호는 모두 `beryllium`입니다. 재부팅하면 변경이 사라집니다. |
+| BerylliumOS-1.0-unstable-glowy3-install-amd64.iso | Debian 네트워크 설치. 계정과 디스크를 직접 지정하고 설치 이후에도 파일과 설정을 유지합니다. |
+| BerylliumOS-1.0-unstable-glowy3-live-amd64.iso | 디스크 없이 시험할 수 있습니다. 사용자 이름과 초기 암호는 모두 `beryllium`입니다. 재부팅하면 변경이 사라집니다. |
 
 ![설치 선택 화면](docs/installation.png)
 
@@ -44,7 +44,7 @@ Debian 패키지와 함께 `beryllium-desktop`의 새 버전을 받습니다. �
 
 ## 브라우저 업데이트와 선택 설치
 
-설치판은 초로미 서퍼를 닫고 `beryllium-update --os`를 실행하면 서명된 저장소를 등록하고 패키지 목록을 갱신합니다. glowy2부터 데스크톱 패키지에 GStreamer 동영상 파서와 디코더를 추가했습니다. Glowy 1 ISO 자체는 바뀌지 않습니다.
+설치판은 초로미 서퍼를 닫고 `beryllium-update --os`를 실행하면 서명된 저장소를 등록하고 패키지 목록을 갱신합니다. glowy2부터 데스크톱 패키지에 GStreamer 동영상 파서와 디코더를 추가했습니다. glowy3에서는 일반 계정의 파일 다운로드 제한도 기본으로 꺼져 있습니다. 기존 관리 프로필과 Orbit Station 정책은 유지됩니다.
 
 Firefox는 기본 설치나 일반 업데이트에 포함하지 않습니다. 관리자가 별도로 설치하려면 저장소 등록 후 다음 명령을 사용하세요.
 

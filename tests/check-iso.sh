@@ -2,7 +2,7 @@
 # Inspect the actual ISO without mounts.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-image="$PWD/dist/BerylliumOS-1.0-unstable-glowy2-live-amd64.iso"
+image="$PWD/dist/BerylliumOS-1.0-unstable-glowy3-live-amd64.iso"
 work=$(mktemp -d "$PWD/.build/inspect.XXXXXX")
 (cd dist && sha256sum -c "$(basename "$image").sha256")
 xorriso -indev "$image" -report_el_torito plain 2>&1 | tee "$work/boot.txt"
@@ -11,7 +11,7 @@ grep -Eq 'UEFI +y' "$work/boot.txt"
 fs="$work/fs.squashfs"
 xorriso -osirrox on -indev "$image" -extract /live/filesystem.squashfs "$fs" -extract /live/filesystem.packages "$work/packages" 2>&1 | tail -5
 cmp "$work/packages" dist/packages-amd64.txt
-for pkg in live-boot xfce4 xfce4-terminal xfwm4 gir1.2-webkit2-4.1 bubblewrap fcitx5-hangul linux-image-amd64 sudo python3-gi qt6-svg-plugins at-spi2-core; do
+for pkg in gstreamer1.0-libav gstreamer1.0-plugins-bad live-boot xfce4 xfce4-terminal xfwm4 gir1.2-webkit2-4.1 bubblewrap fcitx5-hangul linux-image-amd64 sudo python3-gi qt6-svg-plugins at-spi2-core; do
     grep "^$pkg[[:space:]]" "$work/packages"
 done
 if grep -Ei '^(gnome-mahjongg|gnome-shell|lxqt-session|mate-session|plasma-desktop|cinnamon|virtualbox|qemu-|user-mode-linux)' "$work/packages"; then exit 1; fi

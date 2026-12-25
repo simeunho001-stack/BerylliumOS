@@ -18,6 +18,29 @@ class GlowyTest(unittest.TestCase):
         self.path = Path(tmp.name)
         self.enterContext(patch.object(tmibo,"CONFIG",self.path/"settings.json"))
 
+    def test_unmanaged_default(self):
+        initial=g.load(self.path)
+        self.assertEqual(initial.mode,"open")
+        self.assertFalse(initial.groups)
+        self.assertTrue(initial.can_download("https://example.org/report.pdf"))
+        self.assertFalse(initial.can_download("file:///tmp/test"))
+        self.assertFalse(initial.can_download("javascript:void(0)"))
+
+    def test_download_restrictions(self):
+        url="https://example.org/report.pdf"
+        for mode in ("kids","teen","kids14","teen19"):
+            self.assertFalse(g.build({"mode":mode}).can_download(url))
+        for rule in ({"disabled":True},{"domains":["test.org"]}):
+            self.assertFalse(g.build({"mode":"open"},rule).can_download(url))
+        with patch.object(tmibo,"authenticate"):
+            tmibo.main(["--glowy","0","0","0","1"])
+            tmibo.main(["--glowy","1","0","0"])
+        self.assertFalse(g.load(self.path).can_download(url))
+
+    def test_station_lock(self):
+        (self.path/"station.json").write_text(json.dumps({"until":time.monotonic()+10,"guided":True}))
+        self.assertTrue(g.load(self.path).block_downloads)
+
     def test_kids(self):
         for mode in ("kids13","kids14","kids16"):
             p = g.build({"mode":mode})

@@ -179,8 +179,14 @@ class Tab(Gtk.Box):
     def decide(self,v,decision,kind):
         if kind==Web.PolicyDecisionType.RESPONSE:
             uri = decision.get_request().get_uri()
-            if not decision.is_mime_type_supported() or self.app.current.reason(uri):
+            if not self.app.ready or self.app.current.reason(uri):
                 decision.ignore()
+                return True
+            if not decision.is_mime_type_supported():
+                if decision.is_main_frame_main_resource() and self.app.current.can_download(uri):
+                    decision.download()
+                else:
+                    decision.ignore()
                 return True
             return False
         action = decision.get_navigation_action()
@@ -203,6 +209,8 @@ class Tab(Gtk.Box):
             self.home(message,uri)
 
     def failed(self,v,event,uri,error):
+        if error.matches(Web.policy_error_quark(),Web.PolicyError.FRAME_LOAD_INTERRUPTED_BY_POLICY_CHANGE):
+            return True
         if not error.matches(Web.network_error_quark(),Web.NetworkError.CANCELLED):
             GLib.idle_add(self.show_error,v,"네트워크 연결과 사이트 주소를 확인하세요.",uri)
         return True
@@ -241,6 +249,8 @@ class Surfer(Gtk.Window):
         self.current = self.filter = self.context = None
         self.ready = False
         self.generation = 0
+        self.transfers = set()
+        self.chooser = None
         self.initial = initial
         self.root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.add(self.root)
@@ -251,6 +261,7 @@ class Surfer(Gtk.Window):
         GLib.source_remove(self.tick)
         self.generation += 1
         self.ready = False
+        self.cancel_downloads()
         self.temp.cleanup()
         if Gtk.main_level():
             Gtk.main_quit()
@@ -261,6 +272,7 @@ class Surfer(Gtk.Window):
 
     def screen(self,message):
         self.ready = False
+        self.cancel_downloads()
         for w in self.root.get_children():
             w.destroy()
         self.context = self.filter = None
@@ -306,7 +318,7 @@ class Surfer(Gtk.Window):
         self.filter = content_filter
         self.context = Web.WebContext.new_ephemeral()
         self.context.set_sandbox_enabled(True)
-        self.context.connect("download-started",lambda _,d:d.cancel())
+        self.context.connect("download-started",self.download_started)
         self.book = Gtk.Notebook()
         self.book.set_scrollable(True)
         self.root.pack_start(self.book,True,True,0)
@@ -319,6 +331,62 @@ class Surfer(Gtk.Window):
         self.new_tab(self.initial)
         self.initial = ""
         self.show_all()
+
+    def cancel_downloads(self):
+        if self.chooser:
+            self.chooser.response(Gtk.ResponseType.CANCEL)
+        for download in tuple(self.transfers):
+            download.cancel()
+        self.transfers.clear()
+
+    def download_started(self,context,download):
+        if (not self.ready or context is not self.context or self.chooser
+                or not self.current.can_download(download.get_request().get_uri())):
+            download.cancel()
+            return
+        self.transfers.add(download)
+        download.connect("finished",self.transfers.discard)
+        download.connect("decide-destination",self.destination_dialog)
+
+    def choose_file(self,name):
+        dialog = self.chooser = Gtk.FileChooserDialog(
+            title="다운로드 파일 저장", transient_for=self, modal=True,
+            action=Gtk.FileChooserAction.SAVE)
+        dialog.add_buttons("취소",Gtk.ResponseType.CANCEL,"저장",Gtk.ResponseType.ACCEPT)
+        folder = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+        if folder and Path(folder).is_dir():
+            dialog.set_current_folder(folder)
+        dialog.set_do_overwrite_confirmation(False)
+        safe = "".join(c for c in Path(name or "").name if c.isprintable()).lstrip(". ")
+        dialog.set_current_name(safe or "download")
+        try:
+            while dialog.run()==Gtk.ResponseType.ACCEPT:
+                filename = dialog.get_filename()
+                if filename and not Path(filename).exists() and not Path(filename).is_symlink():
+                    return filename
+                dialog.set_title("같은 이름의 파일이 있습니다. 다른 이름을 선택하세요.")
+        finally:
+            self.chooser = None
+            dialog.destroy()
+
+    def destination_dialog(self,download,name):
+        response = download.get_response()
+        if not response or self.chooser or not self.current.can_download(response.get_uri()):
+            download.cancel()
+            return True
+        filename = self.choose_file(name)
+        if self.ready:
+            self.check()
+        if not filename or not self.ready or download not in self.transfers:
+            download.cancel()
+            return True
+        target = Path(filename)
+        if target.exists() or target.is_symlink() or not self.current.can_download(response.get_uri()):
+            download.cancel()
+            return True
+        download.set_allow_overwrite(False)
+        download.set_destination(target.as_uri())
+        return True
 
     def about(self):
         d = Gtk.AboutDialog(transient_for=self,modal=True,program_name="초로미 서퍼",

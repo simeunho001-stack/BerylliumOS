@@ -9,10 +9,10 @@ if [ ! -f "$iso" ]; then
 fi
 echo "3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e  $iso" | sha256sum -c -
 work=$(mktemp -d "$PWD/.build/installer.XXXXXX")
-out=BerylliumOS-1.0-unstable-glowy2-install-amd64.iso
+out=BerylliumOS-1.0-unstable-glowy3-install-amd64.iso
 mkdir -p "$work"/{beryllium,isolinux,boot/grub}
 cp installer/finish "$work/beryllium/"
-cp "${2:-apt/beryllium-desktop_1.0~unstable1+glowy2_amd64.deb}" "$work/beryllium/desktop.deb"
+cp "${2:-apt/beryllium-desktop_1.0~unstable1+glowy3_amd64.deb}" "$work/beryllium/desktop.deb"
 xorriso -osirrox on -indev "$iso" -extract /md5sum.txt "$work/orig" -extract /boot/grub/grub.cfg "$work/header"
 awk '/^insmod play|^menuentry/{exit} {print}' "$work/header" > "$work/boot/grub/grub.cfg"
 cat > "$work/isolinux/isolinux.cfg" <<EOF
